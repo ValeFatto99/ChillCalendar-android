@@ -9,25 +9,37 @@ La logica di registrazione delle push vive nella **web app** (componente
 manda il token a `/api/push/register` e apre la chat/evento giusto al tap.
 Qui c'è solo il guscio nativo.
 
+## Login Google (deep link)
+Google blocca OAuth nelle WebView, quindi il login apre una **scheda browser di
+sistema** (`@capacitor/browser`). A fine login il callback web apre il deep link
+`com.chillcalendar.app://auth?token=…` che riporta l'app in primo piano:
+l'intent-filter è registrato in `android/app/src/main/AndroidManifest.xml`
+sulla `MainActivity` (scheme `com.chillcalendar.app`, host `auth` — **non
+cambiarli**). Il componente web `NativeAuth` riceve l'evento `appUrlOpen`
+(`@capacitor/app`), chiude la scheda e scambia il token monouso con il cookie
+di sessione nella WebView.
+
 ## Prerequisiti
 - **Node.js** 18+
 - **Android Studio** (con Android SDK e un emulatore o un telefono in modalità sviluppatore)
 - **JDK 17** (incluso in Android Studio)
 
 ## Setup (una volta)
+La cartella `android/` è già nel repo (generata con `npx cap add android` e
+poi modificata: intent-filter del deep link + permesso `POST_NOTIFICATIONS`).
 ```bash
 npm install
-
-# Genera il progetto nativo Android (cartella android/)
-npx cap add android
+npx cap sync android
 ```
 
-### Icona e splash (già incluse)
+### Icona e splash (da generare in locale)
 Le immagini sorgente del brand sono in **`resources/`**:
 `icon.png` (icona piena), `icon-foreground.png` + `icon-background.png`
 (icona adattiva Android), `splash.png` / `splash-dark.png`.
 
-Genera tutte le densità (mipmap + icona adattiva + splash):
+Le densità generate non sono ancora nel repo (l'app usa il logo Capacitor di
+default finché non le generi). Genera tutte le densità (mipmap + icona
+adattiva + splash):
 ```bash
 npm run assets      # = capacitor-assets generate --android
 ```
@@ -39,17 +51,11 @@ Poi `npx cap sync`. (Da rifare solo se cambi le immagini in `resources/`.)
    ```
    android/app/google-services.json
    ```
-2. Aggiungi il plugin Gradle di Google Services:
-   - in **`android/build.gradle`**, dentro `buildscript { dependencies { … } }`:
-     ```gradle
-     classpath 'com.google.gms:google-services:4.4.2'
-     ```
-   - in **`android/app/build.gradle`**, in cima (dopo gli altri `apply plugin`):
-     ```gradle
-     apply plugin: 'com.google.gms.google-services'
-     ```
-   > Il plugin `@capacitor/push-notifications` porta già la dipendenza
-   > `firebase-messaging`; serve solo applicare il plugin google-services.
+   Il file è nel `.gitignore` (va copiato a mano su ogni macchina di sviluppo).
+2. Il plugin Gradle di Google Services è già configurato: il classpath è in
+   `android/build.gradle` e `android/app/build.gradle` lo applica
+   automaticamente **solo se** `google-services.json` è presente. Senza il
+   file l'app compila lo stesso, ma le push non funzionano.
 
 3. Sincronizza e apri in Android Studio:
    ```bash
@@ -57,6 +63,15 @@ Poi `npx cap sync`. (Da rifare solo se cambi le immagini in `resources/`.)
    npx cap open android
    ```
 4. In Android Studio: **Run** su emulatore/telefono.
+
+## Test del login Google
+1. Tap su "Accedi con Google" → si apre la scheda browser di sistema (con barra URL).
+2. Scegli l'account → compare "Accesso completato ✅ Ritorno all'app…".
+3. **L'app deve tornare in primo piano da sola**, loggata (dashboard o complete-profile).
+
+Se resta bloccato su "Accesso completato": verifica con `adb logcat` che
+l'intent `VIEW com.chillcalendar.app://auth` arrivi all'app, e ispeziona la
+WebView da `chrome://inspect` su Chrome desktop.
 
 ## Test delle notifiche
 1. Avvia l'app, fai login, **accetta il permesso notifiche**.

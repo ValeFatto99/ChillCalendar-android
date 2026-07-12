@@ -1,0 +1,9 @@
+node_modules/
+
+# Segreti di firma: mai committare keystore e credenziali.
+*.keystore
+*.jks
+keystore.properties
+
+# Config Firebase per-macchina (vedi README: va copiato in android/app/).
+android/app/google-services.json
