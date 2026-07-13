@@ -1,0 +1,30 @@
+name: Pubblica release
+
+# Al push di un tag v* crea la GitHub Release con l'APK firmato
+# preso da releases/latest/ChillCalendar.apk (committato nel repo).
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: ChillCalendar ${{ github.ref_name }}
+          files: releases/latest/ChillCalendar.apk
+          make_latest: true
+          body: |
+            APK Android firmato di ChillCalendar.
+
+            **[⬇️ Scarica ChillCalendar.apk](https://github.com/${{ github.repository }}/releases/latest/download/ChillCalendar.apk)**
+
+            Installazione: scarica il file sul telefono, aprilo e consenti
+            l'installazione da origini sconosciute se richiesto. Al primo
+            avvio accetta il permesso notifiche.
