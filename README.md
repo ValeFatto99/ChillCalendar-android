@@ -86,8 +86,11 @@ git tag v2.0.0
 git push origin v2.0.0
 ```
 
-Non creare la release a mano dalla pagina di GitHub: il workflow troverebbe il posto già
-occupato, e il link di download del sito resterebbe senza APK.
+**Senza workflow** (per esempio se mancano i segreti): compila l'APK firmato con
+`npm run sync` e `cd android && ./gradlew assembleRelease`, rinomina `app-release.apk` in
+`ChillCalendar.apk` e crea a mano una release con il tag della versione, allegando il file
+**prima** di pubblicarla: senza, il link di download del sito resterebbe senza APK. Il tag
+avvia comunque il workflow, che in questo caso finisce in errore: non tocca la release.
 
 ## Quando serve un nuovo APK
 
