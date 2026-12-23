@@ -1,24 +1,30 @@
 {
   "name": "chillcalendar-android",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "App Android di ChillCalendar (Capacitor shell + push FCM)",
+  "description": "App Android di ChillCalendar: l'interfaccia dentro il telefono, i dati dalla rete",
+  "type": "module",
+  "engines": { "node": ">=24" },
   "scripts": {
-    "sync": "cap sync",
+    "web": "node scripts/web.mjs",
+    "sync": "npm run web && cap sync android",
     "open": "cap open android",
-    "run:android": "cap run android",
-    "assets": "capacitor-assets generate --android"
+    "run:android": "cap run android"
   },
   "dependencies": {
-    "@capacitor/android": "^6.2.0",
-    "@capacitor/app": "^6.0.3",
-    "@capacitor/browser": "^6.0.6",
-    "@capacitor/core": "^6.2.0",
-    "@capacitor/push-notifications": "^6.0.3"
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/app": "^9.0.3",
+    "@capacitor/browser": "^9.0.3",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/push-notifications": "^9.0.3",
+    "@capacitor/share": "^9.0.3",
+    "@capacitor/splash-screen": "^9.0.3"
   },
   "devDependencies": {
-    "@capacitor/assets": "^3.0.5",
-    "@capacitor/cli": "^6.2.0",
-    "typescript": "~5.4"
+    "@capacitor/cli": "^9.2.1",
+    "fflate": "^0.8.4",
+    "typescript": "^5.9.3"
   }
 }

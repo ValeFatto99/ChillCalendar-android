@@ -7,3 +7,9 @@ keystore.properties
 
 # Config Firebase per-macchina (vedi README: va copiato in android/app/).
 android/app/google-services.json
+
+# L'interfaccia: la scarica `npm run web`.
+www/
+
+# APK: si pubblicano come release, non si committano.
+*.apk

@@ -10,7 +10,7 @@
         android:theme="@style/AppTheme">
 
         <activity
-            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation|density"
             android:name=".MainActivity"
             android:label="@string/title_activity_main"
             android:theme="@style/AppTheme.NoActionBarLaunch"
@@ -22,17 +22,36 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
 
-            <!-- Deep link per il rientro dal login Google nel browser di sistema:
-                 com.chillcalendar.app://auth?token=... riporta l'app in primo piano
-                 e @capacitor/app emette l'evento appUrlOpen gestito da NativeAuth. -->
-            <intent-filter android:autoVerify="false">
+            <!-- Ritorno dal login con Google, che avviene nel browser:
+                 com.chillcalendar.app://auth?token=... -->
+            <intent-filter>
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="com.chillcalendar.app" android:host="auth" />
             </intent-filter>
 
+            <!-- Inviti, eventi e recupero password si aprono direttamente qui. Mai /api:
+                 il login con Google deve restare nel browser. -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" />
+                <data android:host="chillcalendar.vercel.app" />
+                <data android:pathPrefix="/join" />
+                <data android:pathPrefix="/calendar" />
+                <data android:pathPrefix="/chat" />
+                <data android:pathPrefix="/dashboard" />
+                <data android:pathPrefix="/agenda" />
+                <data android:pathPrefix="/reset-password" />
+            </intent-filter>
+
         </activity>
+
+        <!-- Notifiche: il disegno a un colore solo che Android mostra in alto. -->
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/brand" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

@@ -1,37 +1,78 @@
-name: Pubblica release
+name: Pubblica l'app
 
-# Al push di un tag v* crea la GitHub Release con l'APK firmato
-# preso da releases/latest/ChillCalendar.apk (committato nel repo).
+# Un tag v* compila l'APK, lo firma e lo pubblica come ultima release: da lì lo
+# scarica il sito. Avviato a mano ("Run workflow") fa tutto tranne pubblicare e
+# lascia l'APK tra gli allegati dell'esecuzione, per provarlo.
 on:
   push:
-    tags:
-      - 'v*'
+    tags: ['v*']
   workflow_dispatch:
-    inputs:
-      version:
-        description: 'Versione da rilasciare (es. 1.0.0), crea il tag v<versione>'
-        required: true
-        default: '1.0.0'
 
 permissions:
   contents: write
 
 jobs:
-  release:
+  apk:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: softprops/action-gh-release@v2
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
-          tag_name: ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref_name }}
-          name: ChillCalendar ${{ github.event_name == 'workflow_dispatch' && format('v{0}', inputs.version) || github.ref_name }}
-          files: releases/latest/ChillCalendar.apk
-          make_latest: true
-          body: |
-            APK Android firmato di ChillCalendar.
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+          cache: gradle
 
-            **[⬇️ Scarica ChillCalendar.apk](https://github.com/${{ github.repository }}/releases/latest/download/ChillCalendar.apk)**
+      - name: Chiave di firma e Firebase
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          GOOGLE_SERVICES_JSON: ${{ secrets.GOOGLE_SERVICES_JSON }}
+        run: |
+          for name in KEYSTORE_BASE64 KEYSTORE_PASSWORD KEY_ALIAS KEY_PASSWORD GOOGLE_SERVICES_JSON; do
+            [ -n "${!name}" ] || { echo "::error::Manca il segreto $name (Settings > Secrets and variables > Actions)"; exit 1; }
+          done
+          base64 -d <<< "$KEYSTORE_BASE64" > android/release.keystore
+          {
+            echo "storeFile=release.keystore"
+            echo "storePassword=${KEYSTORE_PASSWORD//\\/\\\\}"
+            echo "keyAlias=${KEY_ALIAS//\\/\\\\}"
+            echo "keyPassword=${KEY_PASSWORD//\\/\\\\}"
+          } > android/keystore.properties
+          printf '%s' "$GOOGLE_SERVICES_JSON" > android/app/google-services.json
 
-            Installazione: scarica il file sul telefono, aprilo e consenti
-            l'installazione da origini sconosciute se richiesto. Al primo
-            avvio accetta il permesso notifiche.
+      - run: npm ci
+      - run: npm run sync
+      - run: ./gradlew assembleRelease --no-daemon
+        working-directory: android
+
+      - name: Controlli
+        run: |
+          mv android/app/build/outputs/apk/release/app-release.apk ChillCalendar.apk
+          tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          # Con un'altra firma i telefoni che hanno già l'app rifiuterebbero l'aggiornamento
+          "$tools/apksigner" verify --print-certs ChillCalendar.apk | tee certs.txt
+          grep -qi 98a79c9ff47efe948e8d6bb79f964702cf374fce2f0773b89d269d64429205d0 certs.txt || { echo "::error::L'APK non è firmato con la chiave dell'app"; exit 1; }
+          # Il sito legge la versione dal tag: deve essere quella dell'APK
+          version=$("$tools/aapt2" dump badging ChillCalendar.apk | sed -n "s/.*versionName='\([^']*\)'.*/\1/p")
+          [ "$GITHUB_REF_TYPE" != tag ] || [ "v$version" = "$GITHUB_REF_NAME" ] || { echo "::error::Il tag è $GITHUB_REF_NAME ma l'app è la $version"; exit 1; }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ChillCalendar
+          path: ChillCalendar.apk
+
+      - name: Pubblica
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" ChillCalendar.apk --latest --title "ChillCalendar ${GITHUB_REF_NAME#v}" --notes "Scarica **ChillCalendar.apk** sul telefono e aprilo. Chi ha già l'app la aggiorna senza perdere niente. Serve Android 8 o più recente."
+
+      - name: Via le chiavi
+        if: always()
+        run: rm -f android/release.keystore android/keystore.properties android/app/google-services.json

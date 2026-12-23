@@ -1,99 +1,110 @@
-# ChillCalendar — App Android
+# ChillCalendar per Android
 
-Shell nativo (Capacitor) attorno alla web app di ChillCalendar. L'app carica il
-sito live (`https://chillcalendar.vercel.app`) e aggiunge le **notifiche push
-native** via Firebase Cloud Messaging (FCM).
+L'app Android di [ChillCalendar](https://chillcalendar.vercel.app).
 
-La logica di registrazione delle push vive nella **web app** (componente
-`NativePush`): quando gira dentro l'app, chiede il permesso, si registra a FCM,
-manda il token a `/api/push/register` e apre la chat/evento giusto al tap.
-Qui c'è solo il guscio nativo.
+**Scarica l'ultima versione:** https://github.com/ValeFatto99/ChillCalendar-android/releases/latest
+(serve Android 8 o più recente)
 
-## Login Google (deep link)
-Google blocca OAuth nelle WebView, quindi il login apre una **scheda browser di
-sistema** (`@capacitor/browser`). A fine login il callback web apre il deep link
-`com.chillcalendar.app://auth?token=…` che riporta l'app in primo piano:
-l'intent-filter è registrato in `android/app/src/main/AndroidManifest.xml`
-sulla `MainActivity` (scheme `com.chillcalendar.app`, host `auth` — **non
-cambiarli**). Il componente web `NativeAuth` riceve l'evento `appUrlOpen`
-(`@capacitor/app`), chiude la scheda e scambia il token monouso con il cookie
-di sessione nella WebView.
+L'interfaccia sta dentro il telefono e dalla rete arrivano solo i dati: l'app si
+apre anche senza connessione, con gli ultimi dati visti. È la stessa interfaccia
+del sito, che a ogni pubblicazione ne prepara una versione impacchettata per l'app.
 
-## Prerequisiti
-- **Node.js** 18+
-- **Android Studio** (con Android SDK e un emulatore o un telefono in modalità sviluppatore)
-- **JDK 17** (incluso in Android Studio)
+## Come funziona
 
-## Setup (una volta)
-La cartella `android/` è già nel repo (generata con `npx cap add android` e
-poi modificata: intent-filter del deep link + permesso `POST_NOTIFICATIONS`).
-```bash
-npm install
-npx cap sync android
-```
+- **`npm run web`** scarica in `www/` l'interfaccia pubblicata con il sito
+  (`/app/latest.json` indica uno zip e la sua impronta). `cap sync` la mette nell'APK.
+- **Capacitor** la serve con l'indirizzo del sito (`server.hostname`). `MainActivity`
+  lascia andare in rete solo ciò che sta sotto `/api/`: così cookie e login sono quelli
+  di sempre, senza CORS né token.
+- **`ShellPlugin`** tiene aggiornata l'interfaccia: la scarica in silenzio, ne controlla
+  l'impronta e la usa dal prossimo avvio. Se quella nuova non parte per due volte, torna
+  alla precedente.
+- **Login con Google**: avviene nel browser, perché Google lo blocca dentro le app. Al
+  termine il sito apre `com.chillcalendar.app://auth?token=…`, che riporta nell'app.
+- **Notifiche**: Firebase Cloud Messaging.
 
-### Icona e splash (da generare in locale)
-Le immagini sorgente del brand sono in **`resources/`**:
-`icon.png` (icona piena), `icon-foreground.png` + `icon-background.png`
-(icona adattiva Android), `splash.png` / `splash-dark.png`.
+## Cosa non deve cambiare
 
-Le densità generate non sono ancora nel repo (l'app usa il logo Capacitor di
-default finché non le generi). Genera tutte le densità (mipmap + icona
-adattiva + splash):
-```bash
-npm run assets      # = capacitor-assets generate --android
-```
-Poi `npx cap sync`. (Da rifare solo se cambi le immagini in `resources/`.)
+- Il package `com.chillcalendar.app` e la **chiave di firma**: con un'altra chiave i
+  telefoni che hanno già l'app rifiutano l'aggiornamento.
+- Il ritorno dal login, `com.chillcalendar.app://auth`.
+- Il nome del file pubblicato, `ChillCalendar.apk`: è il link di download del sito.
+- Il plugin `Shell` e i suoi metodi `ready`, `update`, `restart`: li chiama l'interfaccia.
+- Niente `server.url` in `capacitor.config.ts`: l'app tornerebbe a essere un rimando al sito.
 
-### Firebase / push
-1. Copia il tuo **`google-services.json`** (dalla console Firebase, app Android
-   con package `com.chillcalendar.app`) in:
+Il repository è pubblico: chiave di firma, password e `google-services.json` non vanno
+mai committati (sono nel `.gitignore`).
+
+## Compilare sul proprio computer
+
+Servono **Node 24** e **Android Studio** aggiornato (con Java 21).
+
+1. Metti `google-services.json` (console Firebase) in `android/app/`. Senza, l'app si
+   compila ma si chiude quando si attivano le notifiche.
+2. Solo per la versione firmata: metti in `android/` la chiave e `keystore.properties`:
+   ```properties
+   storeFile=nome-del-file.keystore
+   storePassword=…
+   keyAlias=…
+   keyPassword=…
    ```
-   android/app/google-services.json
-   ```
-   Il file è nel `.gitignore` (va copiato a mano su ogni macchina di sviluppo).
-2. Il plugin Gradle di Google Services è già configurato: il classpath è in
-   `android/build.gradle` e `android/app/build.gradle` lo applica
-   automaticamente **solo se** `google-services.json` è presente. Senza il
-   file l'app compila lo stesso, ma le push non funzionano.
-
-3. Sincronizza e apri in Android Studio:
+   `storeFile` parte dalla cartella `android/`. Senza questo file la release esce non firmata.
+3. Compila:
    ```bash
-   npx cap sync
-   npx cap open android
+   npm install
+   npm run sync     # scarica l'interfaccia e la mette nel progetto
+   npm run open     # apre Android Studio
    ```
-4. In Android Studio: **Run** su emulatore/telefono.
+   Oppure, senza Android Studio: `cd android && ./gradlew assembleDebug assembleRelease`
 
-## Test del login Google
-1. Tap su "Accedi con Google" → si apre la scheda browser di sistema (con barra URL).
-2. Scegli l'account → compare "Accesso completato ✅ Ritorno all'app…".
-3. **L'app deve tornare in primo piano da sola**, loggata (dashboard o complete-profile).
+Una versione di debug ha una firma diversa: non si installa sopra quella pubblicata, e i
+link del sito si aprono nel browser invece che nell'app.
 
-Se resta bloccato su "Accesso completato": verifica con `adb logcat` che
-l'intent `VIEW com.chillcalendar.app://auth` arrivi all'app, e ispeziona la
-WebView da `chrome://inspect` su Chrome desktop.
+## Pubblicare
 
-## Test delle notifiche
-1. Avvia l'app, fai login, **accetta il permesso notifiche**.
-2. Il token viene registrato su `/api/push/register` (lo vedi nei log server se serve).
-3. Fai inviare un messaggio in una chat o crea un evento **da un altro account/dispositivo**: dovrebbe arrivare la push. Al tap si apre la schermata giusta.
+Compila, firma e pubblica il workflow **Pubblica l'app** (`.github/workflows/release.yml`),
+che si ferma se la firma o la versione non sono quelle giuste.
 
-> Le push dal server partono solo se su Vercel sono impostate le env
-> `FCM_PROJECT_ID`, `FCM_CLIENT_EMAIL`, `FCM_PRIVATE_KEY` (dal service account Firebase).
+**Una volta sola**, in *Settings → Secrets and variables → Actions*, cinque segreti:
 
-## Aggiornare l'app
-Il contenuto è il sito live: ogni deploy su Vercel aggiorna automaticamente
-l'app, **senza ripubblicare** sul Play Store. Ripubblichi solo se cambi il
-guscio nativo (icona, versione, plugin).
+| Nome | Valore |
+|---|---|
+| `KEYSTORE_BASE64` | la chiave di firma in forma di testo: `base64 -w0 nome-del-file.keystore` |
+| `KEYSTORE_PASSWORD` | `storePassword` in `keystore.properties` |
+| `KEY_ALIAS` | `keyAlias` nello stesso file |
+| `KEY_PASSWORD` | `keyPassword` nello stesso file |
+| `GOOGLE_SERVICES_JSON` | tutto il contenuto di `google-services.json` |
 
-## Pubblicazione sul Play Store (quando sei pronto)
-1. Icona/nome: personalizza in `android/app/src/main/res` (o usa `@capacitor/assets`).
-2. Versione: `android/app/build.gradle` → `versionCode` / `versionName`.
-3. Firma: crea un keystore e configura il signing (Android Studio → Build → Generate Signed Bundle/APK).
-4. Genera l'**AAB** e caricalo su **Google Play Console** (account sviluppatore, 25$ una tantum).
+**Per provare**: *Actions → Pubblica l'app → Run workflow*. Non pubblica niente: l'APK
+firmato è l'allegato `ChillCalendar`, in fondo alla pagina dell'esecuzione. Si installa
+sopra l'app attuale, senza disinstallarla.
 
-## Note
-- `applicationId`: `com.chillcalendar.app` (deve combaciare con Firebase).
-- Se cambi il dominio di produzione, aggiorna `server.url` in `capacitor.config.ts`.
-- Icona notifiche: Android usa un'icona piccola monocromatica; se vuoi quella
-  personalizzata, aggiungi `ic_stat_*` in `res/drawable` e configurala (passo di rifinitura).
+**Per pubblicare**, con tutto su `main`:
+
+```bash
+git tag v2.0.0
+git push origin v2.0.0
+```
+
+Non creare la release a mano dalla pagina di GitHub: il workflow troverebbe il posto già
+occupato, e il link di download del sito resterebbe senza APK.
+
+## Quando serve un nuovo APK
+
+- **Cambia il sito**: non serve. L'app scarica da sola la nuova interfaccia.
+- **Cambia l'app** (plugin, permessi, icona, Capacitor): in `android/app/build.gradle`
+  aumenta `versionCode` di uno e aggiorna `versionName`, poi crea il tag con lo stesso
+  numero (`versionName "2.1.0"` → `v2.1.0`).
+- **L'interfaccia pretende qualcosa di nuovo dall'app**: aumenta `SHELL` in
+  `ShellPlugin.java` e, solo dopo aver pubblicato l'APK, lo stesso numero in
+  `scripts/build-app.mjs` del sito. Chi ha l'app vecchia tiene l'interfaccia che ha
+  finché non la aggiorna.
+
+## Se qualcosa non va
+
+- **L'app si chiude poco dopo l'accesso**: è stata compilata senza `google-services.json`.
+- **Schermo bianco all'avvio**: con la versione di debug, guarda `chrome://inspect` dal
+  computer e `adb logcat | grep -i "capacitor\|shell"`.
+- **`npm run web` risponde 404**: l'ultima pubblicazione del sito non è riuscita.
+- **«App non installata»**: la firma è diversa. Non far disinstallare l'app a nessuno:
+  controlla la chiave usata.

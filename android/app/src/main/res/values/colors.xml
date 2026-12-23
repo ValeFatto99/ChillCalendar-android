@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="brand">#0C5359</color>
+    <!-- Sfondo delle pagine: chiaro qui, scuro in values-night -->
+    <color name="page">#EEF3F3</color>
+</resources>

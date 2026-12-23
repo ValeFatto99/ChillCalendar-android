@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="96" android:viewportHeight="96">
+    <!-- Il sole, tagliato dove passa l'onda -->
+    <group android:translateX="16" android:translateY="16">
+        <clip-path android:pathData="M14,37.6q4.5,-5 9,0t9,0t9,0t9,0V0H14Z" />
+        <path android:fillColor="#FFFFFF" android:pathData="M32,16a13,13 0,1 0,0 26a13,13 0,1 0,0 -26Z" />
+    </group>
+    <group android:translateX="16" android:translateY="16">
+        <path android:fillColor="#FFFFFF" android:pathData="M14,41.5q4.5,-5 9,0t9,0t9,0t9,0v5q-4.5,5 -9,0t-9,0t-9,0t-9,0Z" />
+    </group>
+</vector>

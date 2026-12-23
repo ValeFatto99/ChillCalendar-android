@@ -1,23 +1,21 @@
 import type { CapacitorConfig } from '@capacitor/cli'
 
-// The app is a thin native shell around the live web app: it loads the deployed
-// site (server.url) and exposes the native plugins (push) to it. The web app
-// (components/NativePush.tsx) handles the FCM registration.
+// L'interfaccia sta dentro l'app (cartella www, scaricata da `npm run web`) e si
+// presenta con l'indirizzo del sito: così le chiamate a /api vanno al server vero
+// (vedi MainActivity) con lo stesso cookie di sempre, senza CORS né token.
+// Niente `server.url`: con quello l'app tornerebbe a essere un rimando al sito.
 const config: CapacitorConfig = {
   appId: 'com.chillcalendar.app',
   appName: 'ChillCalendar',
   webDir: 'www',
-  server: {
-    url: 'https://chillcalendar.vercel.app',
-    // The site is served over HTTPS, so no cleartext needed.
-    cleartext: false,
-    // Keep navigation to the app domain inside the app.
-    allowNavigation: ['chillcalendar.vercel.app'],
-  },
+  server: { hostname: 'chillcalendar.vercel.app', androidScheme: 'https' },
   plugins: {
-    PushNotifications: {
-      presentationOptions: ['badge', 'sound', 'alert'],
-    },
+    // La toglie l'interfaccia appena c'è qualcosa da vedere; la durata è solo una
+    // rete di sicurezza.
+    SplashScreen: { launchAutoHide: true, launchShowDuration: 4000, launchFadeOutDuration: 200 },
+    // Le pagine arrivano fin sotto l'orologio e tengono conto da sole dei bordi.
+    SystemBars: { initialViewportFitValueHint: 'cover' },
+    PushNotifications: { presentationOptions: ['badge', 'sound', 'alert'] },
   },
 }
 
