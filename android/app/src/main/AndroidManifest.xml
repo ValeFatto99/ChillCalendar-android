@@ -49,12 +49,18 @@
 
         </activity>
 
-        <!-- Il widget: cosa si vede, chi gli porta i dati, chi lo avvisa che sono cambiati. -->
+        <!-- I widget, il prossimo evento e il calendario: chi gli porta i dati, chi li avvisa che sono cambiati. -->
         <receiver android:name=".NextWidget" android:exported="false" android:label="@string/widget_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_next" />
+        </receiver>
+        <receiver android:name=".MonthWidget" android:exported="false" android:label="@string/widget_month_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_month" />
         </receiver>
         <service android:name=".WidgetJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
         <!-- Le notifiche arrivano già a Firebase con questo stesso messaggio: qui se ne legge una copia. -->

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Oggi -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_day"
+    style="@style/WidgetDay">
+
+    <FrameLayout style="@style/WidgetNumberBox">
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:src="@drawable/widget_today" />
+
+        <TextView
+            android:id="@+id/widget_number"
+            style="@style/WidgetNumber.Today" />
+    </FrameLayout>
+
+    <include layout="@layout/widget_dots" />
+</LinearLayout>

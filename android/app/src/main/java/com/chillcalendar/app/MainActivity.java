@@ -42,7 +42,7 @@ public class MainActivity extends BridgeActivity {
         );
     }
 
-    /** Quello che è cambiato nell'app si vede anche nel widget. */
+    /** Quello che è cambiato nell'app si vede anche nei widget. */
     @Override
     public void onStop() {
         super.onStop();

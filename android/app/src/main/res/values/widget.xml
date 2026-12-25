@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Quello che serve al widget -->
+<!-- Quello che serve ai widget. I colori sono quelli dell'app -->
 <resources>
     <string name="widget_name">Il prossimo evento</string>
-    <string name="widget_about">Cosa fate, quando e quanti siete, e gli eventi dopo se c\'è spazio</string>
+    <string name="widget_about">Cosa fate, quando e quanti siete. Agli inviti rispondi da qui</string>
+    <string name="widget_month_name">Il calendario</string>
+    <string name="widget_month_about">Il mese intero, con le feste e i giorni in cui c\'è qualcosa</string>
+    <string name="widget_before">Mese prima</string>
+    <string name="widget_after">Mese dopo</string>
     <string name="widget_loading">Un attimo…</string>
     <string name="widget_free">Niente in programma</string>
     <string name="widget_sign_in">Entra nell\'app</string>
@@ -13,6 +17,12 @@
     <color name="widget_surface">#FFFFFF</color>
     <color name="widget_ink">#0B2A2E</color>
     <color name="widget_muted">#4D696D</color>
+    <color name="widget_faint">#A3B4B6</color>
+    <color name="widget_fill">#E1EAE9</color>
+    <color name="widget_brand">#0C5359</color>
+    <color name="widget_onbrand">#FFFFFF</color>
+    <color name="widget_yes">#0D7049</color>
+    <color name="widget_no">#B8352B</color>
 
     <style name="WidgetText">
         <item name="android:layout_width">match_parent</item>
@@ -22,5 +32,59 @@
         <item name="android:maxLines">1</item>
         <item name="android:textColor">#FFFFFF</item>
         <item name="android:textSize">14sp</item>
+    </style>
+    <style name="WidgetAnswer" parent="WidgetText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Il calendario -->
+    <style name="WidgetWeekday" parent="WidgetText">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center</item>
+        <item name="android:textColor">@color/widget_muted</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="WidgetDay">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:gravity">center_horizontal|bottom</item>
+        <item name="android:orientation">vertical</item>
+    </style>
+    <!-- Con poca altezza si stringe questo, mai i pallini -->
+    <style name="WidgetNumberBox">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:layout_weight">1</item>
+    </style>
+    <style name="WidgetNumber" parent="WidgetText">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_gravity">center</item>
+        <item name="android:textColor">@color/widget_ink</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <style name="WidgetNumber.Feast">
+        <item name="android:textColor">@color/widget_no</item>
+    </style>
+    <style name="WidgetNumber.Out">
+        <item name="android:textColor">@color/widget_faint</item>
+    </style>
+    <style name="WidgetNumber.Today">
+        <item name="android:textColor">@color/widget_onbrand</item>
+    </style>
+    <style name="WidgetDayDot">
+        <item name="android:layout_width">5dp</item>
+        <item name="android:layout_height">5dp</item>
+        <item name="android:layout_marginStart">1dp</item>
+        <item name="android:layout_marginEnd">1dp</item>
+        <item name="android:src">@drawable/widget_dot</item>
+        <item name="android:visibility">gone</item>
     </style>
 </resources>

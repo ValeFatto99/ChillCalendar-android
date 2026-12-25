@@ -41,5 +41,54 @@
             android:id="@+id/widget_note"
             style="@style/WidgetText"
             android:textStyle="bold" />
+
+        <!-- 44dp in tutto: su questa misura NextWidget conta se ci stanno. -->
+        <LinearLayout
+            android:id="@+id/widget_answers"
+            android:layout_width="match_parent"
+            android:layout_height="36dp"
+            android:layout_marginTop="8dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/widget_yes"
+                style="@style/WidgetAnswer" />
+
+            <TextView
+                android:id="@+id/widget_maybe"
+                style="@style/WidgetAnswer"
+                android:layout_marginStart="6dp" />
+
+            <TextView
+                android:id="@+id/widget_no"
+                style="@style/WidgetAnswer"
+                android:layout_marginStart="6dp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Le stesse risposte dove manca l'altezza -->
+    <LinearLayout
+        android:id="@+id/widget_beside"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_vertical|end"
+        android:layout_marginEnd="12dp"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <ImageView
+            android:id="@+id/widget_beside_yes"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_beside_no"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp"
+            android:scaleType="center" />
     </LinearLayout>
 </FrameLayout>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Il mese, e sotto gli eventi in arrivo. Le misure fisse le conosce anche MonthWidget: 36dp in cima, 16 per i giorni. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_surface"
+    android:clipToOutline="true"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="36dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/widget_month"
+            style="@style/WidgetText"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:fontFamily="sans-serif-condensed"
+            android:gravity="center_vertical"
+            android:paddingStart="10dp"
+            android:paddingEnd="4dp"
+            android:textColor="@color/widget_ink"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <ImageView
+            android:id="@+id/widget_before"
+            android:layout_width="44dp"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/widget_before"
+            android:scaleType="center"
+            android:src="@drawable/widget_left" />
+
+        <ImageView
+            android:id="@+id/widget_after"
+            android:layout_width="44dp"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/widget_after"
+            android:scaleType="center"
+            android:src="@drawable/widget_right" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:importantForAccessibility="noHideDescendants"
+        android:orientation="horizontal">
+
+        <TextView
+            style="@style/WidgetWeekday"
+            android:text="L" />
+
+        <TextView
+            style="@style/WidgetWeekday"
+            android:text="M" />
+
+        <TextView
+            style="@style/WidgetWeekday"
+            android:text="M" />
+
+        <TextView
+            style="@style/WidgetWeekday"
+            android:text="G" />
+
+        <TextView
+            style="@style/WidgetWeekday"
+            android:text="V" />
+
+        <TextView
+            style="@style/WidgetWeekday"
+            android:text="S" />
+
+        <TextView
+            style="@style/WidgetWeekday"
+            android:text="D" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_weeks"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical" />
+
+    <LinearLayout
+        android:id="@+id/widget_rows"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="vertical" />
+</LinearLayout>

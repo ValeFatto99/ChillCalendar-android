@@ -4,7 +4,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 
-/** Arriva una notifica che riguarda un evento: si aggiorna anche il widget. Mostrarla resta compito di Firebase. */
+/** Arriva una notifica che riguarda un evento: si aggiornano anche i widget. Mostrarla resta compito di Firebase. */
 public class PushReceiver extends BroadcastReceiver {
 
     @Override

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Un giorno del mese prima o di quello dopo -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_day"
+    style="@style/WidgetDay">
+
+    <FrameLayout style="@style/WidgetNumberBox">
+
+        <TextView
+            android:id="@+id/widget_number"
+            style="@style/WidgetNumber.Out" />
+    </FrameLayout>
+
+    <include layout="@layout/widget_dots" />
+</LinearLayout>
