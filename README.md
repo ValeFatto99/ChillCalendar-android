@@ -22,6 +22,9 @@ del sito, che a ogni pubblicazione ne prepara una versione impacchettata per l'a
 - **Login con Google**: avviene nel browser, perché Google lo blocca dentro le app. Al
   termine il sito apre `com.chillcalendar.app://auth?token=…`, che riporta nell'app.
 - **Notifiche**: Firebase Cloud Messaging.
+- **Widget**: `WidgetJob` chiede al sito il prossimo evento (`/api/widget`, con lo stesso
+  login dell'app) e `NextWidget` lo disegna. Si aggiorna uscendo dall'app, quando arriva
+  una notifica di un evento e ogni 6 ore.
 
 ## Cosa non deve cambiare
 
@@ -30,6 +33,8 @@ del sito, che a ogni pubblicazione ne prepara una versione impacchettata per l'a
 - Il ritorno dal login, `com.chillcalendar.app://auth`.
 - Il nome del file pubblicato, `ChillCalendar.apk`: è il link di download del sito.
 - Il plugin `Shell` e i suoi metodi `ready`, `update`, `restart`: li chiama l'interfaccia.
+- Il plugin `Widget` con il metodo `add`, che chiama l'interfaccia, e il nome della classe
+  `NextWidget`: con un altro nome il widget sparisce a chi l'ha già messo.
 - Niente `server.url` in `capacitor.config.ts`: l'app tornerebbe a essere un rimando al sito.
 
 Il repository è pubblico: chiave di firma, password e `google-services.json` non vanno

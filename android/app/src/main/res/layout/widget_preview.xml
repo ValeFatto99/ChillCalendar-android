@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo stesso, da Android 12: con un esempio scritto sopra, e il sole tondo in ogni formato -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_surface"
+    android:backgroundTint="#0B719B"
+    android:clipToOutline="true">
+
+    <ImageView
+        android:layout_width="38dp"
+        android:layout_height="38dp"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="16dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/widget_dot"
+        android:tint="#FFCF70" />
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_waves" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="bottom"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="11dp">
+
+        <TextView
+            style="@style/WidgetText"
+            android:text="@string/widget_sample_when"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/WidgetText"
+            android:fontFamily="sans-serif-condensed"
+            android:text="@string/widget_sample_title"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <TextView
+            style="@style/WidgetText"
+            android:text="@string/widget_sample_note"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>

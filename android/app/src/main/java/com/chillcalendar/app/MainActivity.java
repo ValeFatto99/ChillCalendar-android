@@ -16,6 +16,7 @@ public class MainActivity extends BridgeActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         registerPlugin(ShellPlugin.class);
+        registerPlugin(WidgetPlugin.class);
         File downloaded = ShellPlugin.pick(this);
         if (downloaded != null) {
             bridgeBuilder.setServerPath(new ServerPath(ServerPath.PathType.BASE_PATH, downloaded.getAbsolutePath()));
@@ -39,5 +40,12 @@ public class MainActivity extends BridgeActivity {
                 }
             }
         );
+    }
+
+    /** Quello che è cambiato nell'app si vede anche nel widget. */
+    @Override
+    public void onStop() {
+        super.onStop();
+        WidgetJob.run(this);
     }
 }

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Il widget nell'elenco di quelli da scegliere -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="250dp" android:height="110dp" android:viewportWidth="250" android:viewportHeight="110">
+    <group>
+        <clip-path android:pathData="M22,0H228a22,22 0,0 1,22 22V88a22,22 0,0 1,-22 22H22a22,22 0,0 1,-22 -22V22a22,22 0,0 1,22 -22Z" />
+        <path android:fillColor="#0B719B" android:pathData="M0,0H250V110H0Z" />
+        <path android:fillColor="#FFCF70" android:pathData="M212,14a19,19 0,1 0,0 38a19,19 0,1 0,0 -38Z" />
+        <path android:fillColor="#2E062226" android:pathData="M0,55q18.5,-6 37,0t37,0t37,0t37,0t37,0t37,0t37,0V110H0Z" />
+        <path android:fillColor="#48062226" android:pathData="M-25,74q23,-6 46,0t46,0t46,0t46,0t46,0t46,0V110H-25Z" />
+        <path android:fillColor="#62062226" android:pathData="M-50,92q27.5,-6 55,0t55,0t55,0t55,0t55,0t55,0V110H-50Z" />
+    </group>
+</vector>

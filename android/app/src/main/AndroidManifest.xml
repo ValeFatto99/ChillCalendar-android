@@ -49,6 +49,21 @@
 
         </activity>
 
+        <!-- Il widget: cosa si vede, chi gli porta i dati, chi lo avvisa che sono cambiati. -->
+        <receiver android:name=".NextWidget" android:exported="false" android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_next" />
+        </receiver>
+        <service android:name=".WidgetJob" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
+        <!-- Le notifiche arrivano già a Firebase con questo stesso messaggio: qui se ne legge una copia. -->
+        <receiver android:name=".PushReceiver" android:exported="true" android:permission="com.google.android.c2dm.permission.SEND">
+            <intent-filter>
+                <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+            </intent-filter>
+        </receiver>
+
         <!-- Notifiche: il disegno a un colore solo che Android mostra in alto. -->
         <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_stat" />
         <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/brand" />

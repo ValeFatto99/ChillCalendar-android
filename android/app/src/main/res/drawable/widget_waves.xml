@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Le onde, da sole: si allungano senza rovinarsi -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="250dp" android:height="110dp" android:viewportWidth="250" android:viewportHeight="110">
+    <path android:fillColor="#2E062226" android:pathData="M0,55q18.5,-6 37,0t37,0t37,0t37,0t37,0t37,0t37,0V110H0Z" />
+    <path android:fillColor="#48062226" android:pathData="M-25,74q23,-6 46,0t46,0t46,0t46,0t46,0t46,0V110H-25Z" />
+    <path android:fillColor="#62062226" android:pathData="M-50,92q27.5,-6 55,0t55,0t55,0t55,0t55,0t55,0V110H-50Z" />
+</vector>

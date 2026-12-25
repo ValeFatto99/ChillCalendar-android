@@ -45,6 +45,7 @@ public class ShellPlugin extends Plugin {
     private static final int MAX_BYTES = 20 * 1024 * 1024;
     private static final int MAX_TRIES = 2;
     private static final long PATIENCE = 20_000;
+    private static final long AGAIN = 24 * 60 * 60_000L;
 
     // Quella in uso, o null se è quella dentro l'APK
     private static String running;
@@ -141,7 +142,9 @@ public class ShellPlugin extends Plugin {
         String id = latest.getString("id");
         if (!id.matches("[\\w.-]+") || id.startsWith(".")) throw new IOException("nome non valido");
         if (id.equals(p.getString("next", null))) return "ready";
-        if (id.equals(running != null ? running : builtIn()) || id.equals(p.getString("bad", null))) return "same";
+        if (id.equals(running != null ? running : builtIn())) return "same";
+        // Una scartata non è detto che sia guasta: magari il telefono era lento. Dopo un giorno si riprova.
+        if (id.equals(p.getString("bad", null)) && System.currentTimeMillis() - p.getLong("rejected", 0) < AGAIN) return "same";
         if (latest.optInt("shell", 1) > SHELL) return "old";
 
         byte[] zip = fetch(new URL(new URL(address), latest.getString("file")));
@@ -195,7 +198,7 @@ public class ShellPlugin extends Plugin {
     private static void reject(Context context, String id) {
         if (id == null) return;
         Logger.warn("Shell", "L'interfaccia " + id + " non è partita: torno a quella di prima");
-        prefs(context).edit().putString("bad", id).remove("next").remove("tries").commit();
+        prefs(context).edit().putString("bad", id).putLong("rejected", System.currentTimeMillis()).remove("next").remove("tries").commit();
         delete(new File(home(context), id));
     }
 

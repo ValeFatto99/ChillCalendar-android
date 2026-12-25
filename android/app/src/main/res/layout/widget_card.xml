@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Un evento sul cielo del suo gruppo. Il cielo lo disegna NextWidget. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_card"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widget_sky"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_start" />
+
+    <LinearLayout
+        android:id="@+id/widget_text"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="bottom"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/widget_when"
+            style="@style/WidgetText"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_title"
+            style="@style/WidgetText"
+            android:fontFamily="sans-serif-condensed"
+            android:lineSpacingMultiplier=".88"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_place"
+            style="@style/WidgetText" />
+
+        <TextView
+            android:id="@+id/widget_note"
+            style="@style/WidgetText"
+            android:textStyle="bold" />
+    </LinearLayout>
+</FrameLayout>
