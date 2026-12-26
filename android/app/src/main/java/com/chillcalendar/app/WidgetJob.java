@@ -24,10 +24,8 @@ import java.time.LocalDateTime;
 import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import org.json.JSONArray;
@@ -88,7 +86,7 @@ public class WidgetJob extends JobService {
         }
         send(cookies);
         ByteArrayOutputStream out = new ByteArrayOutputStream();
-        int code = ask("/api/widget", cookies, null, out);
+        int code = ask("/api/widget?all", cookies, null, out);
         if (code == 401) keep(null);
         if (code == 200) keep(new JSONObject(out.toString("UTF-8"))); // altrimenti il sito ha un problema: restano gli ultimi dati
     }
@@ -140,7 +138,7 @@ public class WidgetJob extends JobService {
         synchronized (WidgetJob.class) {
             SharedPreferences.Editor edit = prefs(this).edit();
             if (all == null) edit.clear().putString("events", "");
-            else edit.putString("events", all.getJSONArray("events").toString()).putString("days", all.optString("days", "{}"));
+            else edit.putString("events", all.getJSONArray("events").toString()).remove("days"); // "days" era della 2.2.0
             edit.apply();
         }
     }
@@ -149,8 +147,8 @@ public class WidgetJob extends JobService {
         return "".equals(prefs(context).getString("events", null));
     }
 
-    /** Gli eventi non ancora finiti, dal più vicino; null se non si sa. */
-    static synchronized List<Next> coming(Context context, LocalDateTime now) {
+    /** Gli eventi dal mese scorso in poi, in ordine di giorno; null se non si sa. */
+    static synchronized List<Next> events(Context context, LocalDateTime now) {
         String events = prefs(context).getString("events", "");
         if (events.isEmpty()) return null;
         List<Next> list = new ArrayList<>();
@@ -170,27 +168,8 @@ public class WidgetJob extends JobService {
             Logger.warn("Widget", "Dati non leggibili: " + e);
             return null;
         }
-        list.removeIf(e -> now.isAfter(e.ends.plusSeconds(59)));
-        list.sort(Comparator.comparing((Next e) -> e.day).thenComparing(e -> e.time));
+        list.sort(Comparator.comparing((Next e) -> e.day).thenComparing(e -> e.time)); // chi dura tutto il giorno non ha orario: viene prima
         return list;
-    }
-
-    /** I giorni in cui c'è qualcosa, con i colori degli eventi: "2026-12-27" → arancione, verde. */
-    static Map<String, int[]> days(Context context) {
-        Map<String, int[]> days = new HashMap<>();
-        try {
-            JSONObject all = new JSONObject(prefs(context).getString("days", "{}"));
-            for (Iterator<String> keys = all.keys(); keys.hasNext(); ) {
-                String day = keys.next();
-                JSONArray colors = all.getJSONArray(day);
-                int[] dots = new int[colors.length()];
-                for (int i = 0; i < dots.length; i++) dots[i] = Color.parseColor(colors.getString(i));
-                if (dots.length > 0) days.put(day, dots);
-            }
-        } catch (JSONException | RuntimeException e) {
-            Logger.warn("Widget", "Giorni non leggibili: " + e);
-        }
-        return days;
     }
 
     /* ── Le risposte date dal widget ───────────────────────────────────── */
@@ -200,8 +179,8 @@ public class WidgetJob extends JobService {
     static void answer(Context context, String id, String status) {
         LocalDateTime now = LocalDateTime.now();
         synchronized (WidgetJob.class) {
-            List<Next> coming = coming(context, now);
-            if (coming != null) for (Next e : coming) {
+            List<Next> events = events(context, now);
+            if (events != null) for (Next e : events) {
                 if (!e.id.equals(id) || e.said(status)) continue; // toccare due volte non cambia niente
                 try {
                     JSONObject all = answers(context);
@@ -264,9 +243,13 @@ public class WidgetJob extends JobService {
     static class Next {
 
         final String id, title, time, hours, during, place, group, note, link, yes, status;
-        final int color, sky;
-        final LocalDate day;
+        /** Dove, e chi viene, in sempre meno parole: si scrive la prima forma che ci sta. */
+        final String[] where, who;
+        final int color, sky, coming;
+        final LocalDate day, last;
         final LocalDateTime ends;
+        /** Il gruppo sta ancora scegliendo la data, e si vota nell'app; o è un impegno di una persona sola. */
+        final boolean voting, personal;
         /** Fino a quando resta in vista la risposta appena data; null se non ce n'è una, o se deve ancora partire. */
         final LocalDateTime until;
         final JSONObject json;
@@ -283,15 +266,38 @@ public class WidgetJob extends JobService {
             group = e.getString("group");
             note = e.getString("note");
             link = e.getString("link");
+            where = ways(e, "where", place);
+            who = ways(e, "who", note);
+            coming = e.optInt("coming");
+            voting = e.optBoolean("voting");
+            personal = e.optBoolean("personal");
             color = Color.parseColor(e.getString("color"));
             sky = Color.parseColor(e.getString("sky"));
             day = LocalDate.parse(e.getString("day"));
+            last = LocalDate.parse(e.optString("last", e.getString("day")));
             ends = LocalDateTime.parse(e.getString("ends"));
-            open = e.optBoolean("asks");
+            open = e.optBoolean("asks") && !over(now);
             fresh = answer != null && recent(answer, now);
             until = fresh && answer.getBoolean("sent") ? until(answer) : null;
             status = fresh ? answer.getString("status") : e.optString("status");
             yes = status.equals(Widgets.WAITING) ? "In lista" : until != null && status.equals(Widgets.YES) ? "Vengo" : e.optString("yes", "Vengo");
+        }
+
+        /** Finché i dati sono quelli presi dalla 2.2.0, che di forme ne aveva una. */
+        private static String[] ways(JSONObject e, String name, String only) throws JSONException {
+            JSONArray all = e.optJSONArray(name);
+            if (all == null) return only.isEmpty() ? new String[0] : new String[] { only };
+            String[] ways = new String[all.length()];
+            for (int i = 0; i < ways.length; i++) ways[i] = all.getString(i);
+            return ways;
+        }
+
+        boolean over(LocalDateTime now) {
+            return now.isAfter(ends.plusSeconds(59));
+        }
+
+        boolean on(LocalDate day) {
+            return !day.isBefore(this.day) && !day.isAfter(last);
         }
 
         /** Un invito a cui rispondere, o la risposta appena data. Quelle di prima si cambiano nell'app. */

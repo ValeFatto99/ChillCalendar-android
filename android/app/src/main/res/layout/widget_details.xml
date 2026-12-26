@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tutto quello che si sa dell'evento. Quali righe ci stanno lo decide NextWidget, che conosce queste misure. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_details"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widget_group"
+                style="@style/WidgetText"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_title"
+                style="@style/WidgetText"
+                android:fontFamily="sans-serif-condensed"
+                android:lineSpacingMultiplier=".9"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_when"
+                style="@style/WidgetText"
+                android:layout_marginTop="3dp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_where"
+                style="@style/WidgetText"
+                android:layout_marginTop="3dp"
+                android:textColor="@color/widget_muted" />
+
+            <TextView
+                android:id="@+id/widget_who"
+                style="@style/WidgetText"
+                android:layout_marginTop="3dp"
+                android:textColor="@color/widget_muted" />
+        </LinearLayout>
+
+        <!-- Le risposte dove manca l'altezza -->
+        <ImageView
+            android:id="@+id/widget_beside_yes"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:scaleType="center"
+            android:visibility="gone" />
+
+        <ImageView
+            android:id="@+id/widget_beside_no"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:scaleType="center"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_answers"
+        android:layout_width="match_parent"
+        android:layout_height="42dp"
+        android:layout_marginTop="8dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/widget_yes"
+            style="@style/WidgetAnswer" />
+
+        <TextView
+            android:id="@+id/widget_maybe"
+            style="@style/WidgetAnswer"
+            android:layout_marginStart="7dp" />
+
+        <TextView
+            android:id="@+id/widget_no"
+            style="@style/WidgetAnswer"
+            android:layout_marginStart="7dp" />
+    </LinearLayout>
+
+    <!-- L'evento dopo -->
+    <LinearLayout
+        android:id="@+id/widget_then"
+        android:layout_width="match_parent"
+        android:layout_height="40dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/widget_answer"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="11dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/widget_then_word"
+            style="@style/WidgetText"
+            android:layout_width="wrap_content"
+            android:layout_marginEnd="7dp"
+            android:text="@string/widget_then"
+            android:textColor="@color/widget_muted" />
+
+        <TextView
+            android:id="@+id/widget_then_title"
+            style="@style/WidgetText"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_then_day"
+            style="@style/WidgetText"
+            android:layout_width="wrap_content"
+            android:layout_marginStart="7dp"
+            android:textColor="@color/widget_muted" />
+    </LinearLayout>
+</LinearLayout>

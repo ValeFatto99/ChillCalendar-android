@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Quella data -->
+<!-- Il fondo di una scheda: Widgets.card gli dà il colore del gruppo, leggero -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <corners android:radius="18dp" />
+    <corners android:radius="17dp" />
     <solid android:color="#FFFFFF" />
 </shape>

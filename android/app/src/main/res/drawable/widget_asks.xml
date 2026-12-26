@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Aspetta una risposta, dove i pulsanti non ci stanno -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <size android:width="12dp" android:height="12dp" />
+    <solid android:color="@color/widget_accent" />
+</shape>

@@ -1,59 +1,42 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- 46dp: su questa misura NextWidget conta quante righe ci stanno. -->
+<!-- Un evento dopo il primo: il giorno, e la sua scheda -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget_row"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:baselineAligned="false"
     android:gravity="center_vertical"
-    android:minHeight="46dp"
     android:orientation="horizontal"
-    android:paddingHorizontal="10dp">
-
-    <ImageView
-        android:id="@+id/widget_dot"
-        android:layout_width="10dp"
-        android:layout_height="10dp"
-        android:layout_marginEnd="10dp"
-        android:importantForAccessibility="no"
-        android:src="@drawable/widget_dot" />
+    android:paddingBottom="6dp">
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:id="@+id/widget_date"
+        android:layout_width="52dp"
         android:layout_height="wrap_content"
-        android:layout_weight="1"
         android:orientation="vertical">
 
         <TextView
-            android:id="@+id/widget_row_title"
-            style="@style/WidgetText"
-            android:textColor="@color/widget_ink"
-            android:textSize="15sp"
-            android:textStyle="bold" />
+            android:id="@+id/widget_weekday"
+            style="@style/WidgetDate"
+            android:textColor="@color/widget_muted"
+            android:textSize="12sp" />
 
         <TextView
-            android:id="@+id/widget_row_when"
-            style="@style/WidgetText"
+            android:id="@+id/widget_number"
+            style="@style/WidgetDate"
+            android:fontFamily="sans-serif-condensed"
+            android:textColor="@color/widget_ink"
+            android:textSize="28sp" />
+
+        <TextView
+            android:id="@+id/widget_month"
+            style="@style/WidgetDate"
             android:textColor="@color/widget_muted"
             android:textSize="12sp" />
     </LinearLayout>
 
-    <LinearLayout
-        android:id="@+id/widget_row_answers"
-        android:layout_width="wrap_content"
+    <FrameLayout
+        android:id="@+id/widget_box"
+        android:layout_width="0dp"
         android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:visibility="gone">
-
-        <ImageView
-            android:id="@+id/widget_row_yes"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:scaleType="center" />
-
-        <ImageView
-            android:id="@+id/widget_row_no"
-            android:layout_width="44dp"
-            android:layout_height="44dp"
-            android:scaleType="center" />
-    </LinearLayout>
+        android:layout_weight="1" />
 </LinearLayout>

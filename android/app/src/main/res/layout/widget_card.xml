@@ -1,94 +1,113 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Un evento sul cielo del suo gruppo. Il cielo lo disegna NextWidget. -->
+<!-- Un evento sul colore del suo gruppo, in tutti e due i widget. Quanto è alta e cosa ci sta lo decide Widgets.card. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/widget_card"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="wrap_content"
+    android:foreground="@drawable/widget_touch">
 
     <ImageView
-        android:id="@+id/widget_sky"
+        android:id="@+id/widget_tint"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:importantForAccessibility="no"
-        android:scaleType="fitXY"
-        android:src="@drawable/widget_start" />
+        android:src="@drawable/widget_tint" />
 
     <LinearLayout
-        android:id="@+id/widget_text"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:gravity="bottom"
-        android:orientation="vertical">
-
-        <TextView
-            android:id="@+id/widget_when"
-            style="@style/WidgetText"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/widget_title"
-            style="@style/WidgetText"
-            android:fontFamily="sans-serif-condensed"
-            android:lineSpacingMultiplier=".88"
-            android:textSize="28sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/widget_place"
-            style="@style/WidgetText" />
-
-        <TextView
-            android:id="@+id/widget_note"
-            style="@style/WidgetText"
-            android:textStyle="bold" />
-
-        <!-- 44dp in tutto: su questa misura NextWidget conta se ci stanno. -->
-        <LinearLayout
-            android:id="@+id/widget_answers"
-            android:layout_width="match_parent"
-            android:layout_height="36dp"
-            android:layout_marginTop="8dp"
-            android:baselineAligned="false"
-            android:orientation="horizontal"
-            android:visibility="gone">
-
-            <TextView
-                android:id="@+id/widget_yes"
-                style="@style/WidgetAnswer" />
-
-            <TextView
-                android:id="@+id/widget_maybe"
-                style="@style/WidgetAnswer"
-                android:layout_marginStart="6dp" />
-
-            <TextView
-                android:id="@+id/widget_no"
-                style="@style/WidgetAnswer"
-                android:layout_marginStart="6dp" />
-        </LinearLayout>
-    </LinearLayout>
-
-    <!-- Le stesse risposte dove manca l'altezza -->
-    <LinearLayout
-        android:id="@+id/widget_beside"
-        android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center_vertical|end"
-        android:layout_marginEnd="12dp"
+        android:layout_gravity="center_vertical"
+        android:baselineAligned="false"
+        android:gravity="center_vertical"
         android:orientation="horizontal"
-        android:visibility="gone">
+        android:paddingStart="14dp"
+        android:paddingEnd="10dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/widget_card_title"
+                style="@style/WidgetText"
+                android:textSize="16.5sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/widget_card_line"
+                style="@style/WidgetSmall"
+                android:layout_width="match_parent"
+                android:layout_marginTop="2dp" />
+
+            <TextView
+                android:id="@+id/widget_card_where"
+                style="@style/WidgetSmall"
+                android:layout_width="match_parent"
+                android:layout_marginTop="2dp" />
+
+            <TextView
+                android:id="@+id/widget_card_who"
+                style="@style/WidgetSmall"
+                android:layout_width="match_parent"
+                android:layout_marginTop="2dp" />
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <!-- Dove la scheda è bassa, l'orario sta qui -->
+                <TextView
+                    android:id="@+id/widget_card_brief"
+                    style="@style/WidgetSmall"
+                    android:layout_marginEnd="8dp" />
+
+                <!-- Se il nome è lungo si taglia lui, e chi viene resta -->
+                <TextView
+                    android:id="@+id/widget_card_group"
+                    style="@style/WidgetSmall"
+                    android:layout_weight="1"
+                    android:textColor="@color/widget_ink"
+                    android:textStyle="bold" />
+
+                <ImageView
+                    android:id="@+id/widget_card_people"
+                    android:layout_width="15dp"
+                    android:layout_height="15dp"
+                    android:layout_marginStart="9dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/widget_people" />
+
+                <TextView
+                    android:id="@+id/widget_card_coming"
+                    style="@style/WidgetSmall"
+                    android:layout_marginStart="4dp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+        </LinearLayout>
 
         <ImageView
-            android:id="@+id/widget_beside_yes"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:id="@+id/widget_card_state"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="2dp"
             android:scaleType="center" />
 
         <ImageView
-            android:id="@+id/widget_beside_no"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
-            android:layout_marginStart="8dp"
+            android:id="@+id/widget_card_yes"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
+            android:scaleType="center" />
+
+        <ImageView
+            android:id="@+id/widget_card_no"
+            android:layout_width="46dp"
+            android:layout_height="46dp"
             android:scaleType="center" />
     </LinearLayout>
 </FrameLayout>

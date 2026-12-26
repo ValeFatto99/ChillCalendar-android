@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Il mese, e sotto gli eventi in arrivo. Le misure fisse le conosce anche MonthWidget: 36dp in cima, 16 per i giorni. -->
+<!-- Il mese, e sotto le schede degli eventi. Le misure fisse le conosce anche MonthWidget: 36dp in cima, 16 per i giorni, 28 sopra le schede. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@android:id/background"
     android:layout_width="match_parent"
@@ -15,7 +15,7 @@
         android:orientation="horizontal">
 
         <TextView
-            android:id="@+id/widget_month"
+            android:id="@+id/widget_month_title"
             style="@style/WidgetText"
             android:layout_width="0dp"
             android:layout_height="match_parent"
@@ -24,7 +24,6 @@
             android:gravity="center_vertical"
             android:paddingStart="10dp"
             android:paddingEnd="4dp"
-            android:textColor="@color/widget_ink"
             android:textSize="20sp"
             android:textStyle="bold" />
 
@@ -88,9 +87,42 @@
         android:orientation="vertical" />
 
     <LinearLayout
-        android:id="@+id/widget_rows"
+        android:id="@+id/widget_list_head"
+        android:layout_width="match_parent"
+        android:layout_height="28dp"
+        android:orientation="horizontal"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/widget_list_title"
+            style="@style/WidgetText"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center_vertical"
+            android:paddingStart="10dp"
+            android:textSize="14.5sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/widget_list_more"
+            style="@style/WidgetSmall"
+            android:layout_height="match_parent"
+            android:gravity="center_vertical"
+            android:paddingHorizontal="10dp" />
+
+        <ImageView
+            android:id="@+id/widget_list_close"
+            android:layout_width="44dp"
+            android:layout_height="match_parent"
+            android:contentDescription="@string/widget_back"
+            android:scaleType="center"
+            android:src="@drawable/widget_close" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/widget_list"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
         android:orientation="vertical" />
 </LinearLayout>

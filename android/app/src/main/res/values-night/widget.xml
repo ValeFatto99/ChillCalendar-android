@@ -5,8 +5,11 @@
     <color name="widget_muted">#9AB3B5</color>
     <color name="widget_faint">#50686B</color>
     <color name="widget_fill">#1B373B</color>
+    <color name="widget_press">#21E8F2F1</color>
     <color name="widget_brand">#5CC7C2</color>
     <color name="widget_onbrand">#062023</color>
     <color name="widget_yes">#5FD3A3</color>
     <color name="widget_no">#FF9080</color>
+    <color name="widget_maybe">#F0B84E</color>
+    <color name="widget_accent">#FF7D45</color>
 </resources>

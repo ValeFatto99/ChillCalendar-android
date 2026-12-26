@@ -22,9 +22,12 @@ del sito, che a ogni pubblicazione ne prepara una versione impacchettata per l'a
 - **Login con Google**: avviene nel browser, perché Google lo blocca dentro le app. Al
   termine il sito apre `com.chillcalendar.app://auth?token=…`, che riporta nell'app.
 - **Notifiche**: Firebase Cloud Messaging.
-- **Widget**: sono due, `NextWidget` (il prossimo evento) e `MonthWidget` (il calendario del
-  mese, che c'è anche senza rete). `WidgetJob` chiede i dati al sito (`/api/widget`, con lo
-  stesso login dell'app) uscendo dall'app, quando arriva una notifica di un evento e ogni 6 ore.
+- **Widget**: sono due, `NextWidget` (il prossimo evento, come un biglietto con la data in
+  grande) e `MonthWidget` (il calendario del mese, che c'è anche senza rete: toccando un giorno
+  mostra i suoi eventi). `Widgets` ha la scheda di un evento, che usano tutti e due, e misura le
+  scritte: ogni widget si disegna per lo spazio che ha, e dove ce n'è di più dice di più.
+  `WidgetJob` chiede i dati al sito (`/api/widget?all`, con lo stesso login dell'app) uscendo
+  dall'app, quando arriva una notifica di un evento e ogni 6 ore.
 - **Rispondere agli inviti dal widget**: la risposta si vede subito e `WidgetJob` la porta al
   sito (`/api/attendance`) appena c'è rete. Resta in vista almeno un minuto, per cambiare idea.
 

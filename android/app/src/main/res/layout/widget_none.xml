@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Al posto delle schede, se quel giorno non c'è niente -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_none"
+    style="@style/WidgetText"
+    android:background="@drawable/widget_answer"
+    android:gravity="center"
+    android:maxLines="2"
+    android:paddingHorizontal="14dp"
+    android:text="@string/widget_none"
+    android:textColor="@color/widget_muted" />

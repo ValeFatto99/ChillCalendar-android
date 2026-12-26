@@ -14,7 +14,7 @@
             android:src="@drawable/widget_today" />
 
         <TextView
-            android:id="@+id/widget_number"
+            android:id="@+id/widget_day_number"
             style="@style/WidgetNumber.Today" />
     </FrameLayout>
 

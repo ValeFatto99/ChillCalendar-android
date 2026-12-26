@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Si vede subito dove si è toccato, anche se il widget ci mette un attimo a cambiare -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/widget_press">
+    <item android:id="@android:id/mask">
+        <shape>
+            <corners android:radius="17dp" />
+            <solid android:color="#FFFFFF" />
+        </shape>
+    </item>
+</ripple>
