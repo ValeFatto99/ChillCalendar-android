@@ -123,6 +123,10 @@ public class NextWidget extends AppWidgetProvider {
             view = new RemoteViews(context.getPackageName(), beside ? R.layout.widget_ticket : R.layout.widget_ticket_narrow);
             float date = beside ? Math.max(48, Math.min(118, Math.min(w * (w < WIDE ? .31f : .35f), h * 1.1f))) : strip ? line : top;
             float left = !beside ? 13 : !strip ? 15 : w < WIDE ? 9 : 12, right = !beside ? 13 : !strip ? 14 : w < WIDE ? 5 : 10, edge = strip ? (h < 100 ? 4 : 6) : h < 150 || !beside ? 8 : 12;
+            if (asks && beside && rest(h - 2 * edge, strip) < 50) { // i pulsanti vanno di fianco: se non ci stanno si stringe la data
+                float spare = w - left - right - 97 - Widgets.dp(context, 75);
+                if (spare >= 48) date = Math.min(date, spare);
+            }
             view.setViewPadding(R.id.widget_details, px(left), px(edge), px(right), px(edge));
             view.setOnClickPendingIntent(R.id.widget_open, Widgets.open(context, e == null ? "/dashboard" : e.link));
             LocalDate today = now.toLocalDate(), day = e == null || e.day.isBefore(today) ? today : e.day; // di uno già in corso, il giorno di oggi
@@ -242,7 +246,7 @@ public class NextWidget extends AppWidgetProvider {
          * stretto resta l'orario, che altrove non c'è. Se c'è posto di fianco ci va anche il luogo, o il gruppo se non ha una riga sua.
          */
         private String[] left(boolean along, boolean group) {
-            if (e.voting) return new String[] { "Date da votare" };
+            if (e.voting) return new String[] { "Date da votare", "Da votare" };
             long days = ChronoUnit.DAYS.between(now.toLocalDate(), e.day);
             String day = days < 0 ? "In corso" : days == 0 ? "Oggi" : days == 1 ? "Domani" : days <= 30 ? "Tra " + days + " giorni" : "", hours = days < 0 ? e.during : e.hours;
             List<String> ways = new ArrayList<>();
@@ -253,6 +257,7 @@ public class NextWidget extends AppWidgetProvider {
             if (days >= 0 && !e.time.isEmpty()) {
                 ways.add(Widgets.join(day, e.time));
                 ways.add("Alle " + e.time);
+                ways.add(e.time);
             } else ways.add(day.isEmpty() ? all : day);
             return ways.toArray(new String[0]);
         }
